@@ -1,5 +1,7 @@
 package com.example.springai.controller;
 
+import java.util.List;
+
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -21,4 +23,5 @@ public class ChatController {
                 .call()
                 .content();
     }
+
 }

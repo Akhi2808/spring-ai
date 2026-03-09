@@ -1,2 +1,3 @@
 com/example/springai/SpringAiApplication.class
 com/example/springai/controller/ChatController.class
+com/example/springai/controller/PolicyController.class
