@@ -5,20 +5,19 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.springai.service.OpenAIChatService;
+
 @RestController
 public class ChatController {
 
-    private final ChatClient chatClient;
+   private final OpenAIChatService chatService;
 
-    public ChatController(ChatClient.Builder chatClientBuilder) {
-        this.chatClient = chatClientBuilder.build();
+   public OpenAIChatController(OpenAIChatService openAIChatService) {
+        this.openAIChatService = openAIChatService;
     }
 
     @GetMapping("/ai/chat")
-    public String chat(@RequestParam(value = "message", defaultValue = "Tell me a joke") String message) {
-        return chatClient.prompt()
-                .user(message)
-                .call()
-                .content();
+    public String chat(@RequestParam(value = "message") String message) {
+        return chatService.getChatResponse(message);
     }
 }
